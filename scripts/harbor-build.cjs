@@ -191,12 +191,8 @@ page('picks.html','조건별 웹하드 추천 | '+brand,hero('내 조건에 맞�
  `<section class="hb-panel"><h2>혜택 유형으로 찾아보기</h2><p class="hb-sub">운영 자료의 등록 내용으로 분류했습니다. 현재 진행 여부는 각 공식 사이트에서 확인하세요.</p>
  ${[['가입 포인트 안내',b=>b.kind==='join'],['앱 설치 보상 안내',b=>b.text.includes('앱 설치')],['페이백 안내',b=>b.text.includes('페이백')]].map(([label,match])=>{const selected=rows.filter(x=>benefitsFor(x).some(match));return selected.length?`<h3>${label}</h3>${selected.map(x=>`<article><a href="${href('webhard/'+x.id+'/')}">${esc(x.name)}</a>${benefitList(x,match)}</article>`).join('')}`:'';}).join('')}</section>`);
 page('criteria.html','웹하드 순위 기준 | '+brand,hero('비교 기준을 확인하세요','숫자의 의미와 이용 전 확인할 조건을 안내합니다.')+
- `<section class="hb-panel hb-narrow"><h2>공개 지표로 비교합니다</h2><ul class="hb-list">
- <li>사용성: 구글 플레이 다운로드와 평점</li><li>애정: 공개 평가 수</li>
- <li>인기: 네이버 검색 관심도 ${appMode?'미반영':'반영 대상'}</li></ul>
- <p class="hb-sub">${metricNote} 다운로드는 정확한 누적 횟수가 아닌 공개 구간 하한값입니다.
- 평점과 평가 수는 한국 지역 영문 Google Play 페이지에서 수집합니다. 국가·기기별 화면과 차이가 있을 수 있습니다.
- 카드의 편집 별점은 순서를 표현하며 실측 앱 평점이 아닙니다. 주간 조정과 순위 제한은 설정된 경우에만 적용됩니다.</p>
+ `<section class="hb-panel hb-narrow"><h2>참고용 비교 순위입니다</h2>
+ <p class="hb-sub">공개 앱 지표를 바탕으로 정리한 참고용 순위입니다. 검색 관심도는 반영하지 않으며, 카드 별점은 편집 별점으로 실제 앱 평점과 다릅니다.</p>
  <h2>이용 전 체크리스트</h2><ul class="hb-list"><li>원하는 콘텐츠의 제공 여부와 저작권 계약</li>
  <li>지원 운영체제·프로그램 설치 여부·콘텐츠별 이용 제한</li><li>이용권 자동결제와 해지·환불 방법</li>
  <li>모바일 지원과 프로그램 설치 권한</li></ul><p class="hb-note">순위는 참고용, 선택은 이용자 판단입니다.</p></section>`);
