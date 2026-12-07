@@ -45,9 +45,10 @@ ${b.conditions?`<p>${esc(b.conditions)}</p>`:''}
 ${b.expiresAt?` · 종료 ${esc(b.expiresAt)}`:' · 종료일 미확인'}</p></li>`).join('')}</ul>`:
 '<p class="hb-sub">등록된 혜택이 없습니다. 공식 사이트에서 확인하세요.</p>';
 const anyVerified=rows.some(x=>benefitsFor(x).some(b=>b.verified));
+const anyUnverified=rows.some(x=>benefitsFor(x).some(b=>!b.verified));
 const head=(t,meta)=>`<div class="hb-panel-head"><h2>${t}</h2>${meta?`<span>${meta}</span>`:''}</div>`;
 const benefitsTable=`<section class="hb-panel" id="benefits">${head('가입 혜택과 이벤트 비교',`자료 반영 ${esc(benefitsData.importedAt)}`)}
-<p class="hb-sub">운영 자료에 등록된 혜택입니다.${anyVerified?'':' <strong class="hb-status">현재 조건 확인이 필요합니다.</strong>'} 자세한 내용은 공식 사이트에서 확인해주세요.</p>
+<p class="hb-sub">운영 자료에 등록된 혜택입니다.${anyUnverified?' <strong class="hb-status">현재 조건 확인이 필요합니다.</strong>':''} 자세한 내용은 공식 사이트에서 확인해주세요.</p>
 <div class="hb-benefit-scroll"><table class="hb-table hb-benefit-table"><caption class="hb-date">포인트 단위가 서로 달라 금액 순위가 아닙니다.</caption>
 <thead><tr><th scope="col">서비스</th><th scope="col">가입 혜택</th><th scope="col">이벤트</th>${anyVerified?'<th scope="col">확인 상태</th>':''}</tr></thead>
 <tbody>${rows.map(x=>`<tr><th scope="row"><a href="${href('webhard/'+x.id+'/')}">${esc(x.name)}</a></th>
