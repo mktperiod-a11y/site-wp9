@@ -1,0 +1,9 @@
+{
+  "note": "Official pages read by the weekly benefit watch. The service home URL from webhards.json is always included.",
+  "pages": {
+    "ondisk": ["https://new.ondisk.co.kr/member/join", "https://new.ondisk.co.kr/event"],
+    "kdisk": ["https://www.kdisk.co.kr/main/doc.php?doc=certify", "https://www.kdisk.co.kr/main/eventMarge.php"],
+    "wedisk": ["https://www.wedisk.co.kr/wediskNew/Main/eventListNew.do"],
+    "filenori": ["https://www.filenori.com/Event/eventList.do"]
+  }
+}

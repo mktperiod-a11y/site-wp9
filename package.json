@@ -5,7 +5,8 @@
     "test": "node scripts/harbor-check.cjs",
     "check:screen": "node scripts/harbor-screen.cjs",
     "restore": "node -e \"require('fs').copyFileSync('data/baseline.json','data/webhards.json')\"",
-    "collect:apps": "node scripts/harbor-collect.cjs"
+    "collect:apps": "node scripts/harbor-collect.cjs",
+    "watch:benefits": "node scripts/harbor-watch.cjs"
   },
   "devDependencies": {
     "sharp": "^0.34.5",

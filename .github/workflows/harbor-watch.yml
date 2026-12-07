@@ -1,0 +1,41 @@
+name: Harbor benefit watch
+on:
+  schedule:
+    - cron: '41 19 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: harbor-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Read official benefit pages
+        id: watch
+        run: npm run watch:benefits
+      - name: Job summary
+        run: cat reports/benefit-watch.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open review pull request
+        if: steps.watch.outputs.changed != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="benefit-watch/$(date -u +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898297+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -f reports/benefit-watch.md
+          git commit -m "Add benefit watch report"
+          git push -f origin "$branch"
+          gh pr create --base main --head "$branch" --title "혜택 문구 점검 $(date -u +%F)" \
+            --body-file reports/benefit-watch.md \
+            || echo "::warning::PR을 만들지 못했습니다. 브랜치 $branch 와 실행 요약에서 결과를 확인하세요."
