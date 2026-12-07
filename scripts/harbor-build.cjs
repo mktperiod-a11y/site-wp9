@@ -100,7 +100,7 @@ ${scripts.map(s=>`<script type="application/ld+json">${s}</script>`).join('\n')}
 <header><div class="hb-wrap hb-head"><a class="hb-brand" href="${href('')}"><img src="${href('assets/harbor-icon.svg')}" width="30" height="30" alt=""> ${brand}<small class="hb-brand-sub" lang="en">Webhard to People</small></a>
 <nav aria-label="주 메뉴"><a href="${href('')}">순위</a><a href="${href('picks.html')}">조건별 추천</a>
 <a href="${href('criteria.html')}">선정 기준</a></nav></div></header>
-<main class="hb-wrap">${body}</main><footer><div class="hb-wrap">${brand}(웹하드 투 피플) · P2P사이트·웹하드 비교 안내
+<main class="hb-wrap">${body}</main><footer><div class="hb-wrap">${brand}(<span lang="en">Webhard to People</span>) · P2P사이트·웹하드 비교 안내
 <br>순위는 참고용이며 선택은 이용자 판단입니다. 지원 환경과 이용 조건은 공식 사이트에서 최종 확인하세요.
 <br>카드 별점은 편집 별점입니다. 공개 지표가 없는 서비스의 목록 순서는 기존 순서를 유지합니다.
 </div></footer></body></html>`;
