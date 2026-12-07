@@ -87,7 +87,7 @@ function page(p,title,body,items=[],extra=[]){
  const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
-<meta name="referrer" content="no-referrer"><title>${esc(title)}</title>
+<meta name="referrer" content="no-referrer"><meta name="naver-site-verification" content="559cbeb69a497bbad7cdea22b5f8f03a286ef53c"><title>${esc(title)}</title>
 <meta name="description" content="웹하드 10곳의 이용 환경과 공개 지표를 비교하고 이용 조건을 확인하세요.">
 <link rel="canonical" href="${href(canonical)}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:image" content="${logoHref({logo:'assets/harbor-og.png'})}"><meta property="og:type" content="website">
