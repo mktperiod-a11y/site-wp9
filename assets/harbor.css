@@ -425,3 +425,4 @@ color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;margin
 .hb-card{position:relative;cursor:pointer}
 .hb-card .hb-name::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
 .hb-card .hb-button{position:relative;z-index:2}
+.hb-sub strong{font-weight:600;color:var(--ink,#182239)}

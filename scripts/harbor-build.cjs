@@ -169,8 +169,8 @@ for(const x of rows){const q=[['맥에서도 이용할 수 있나요?',envFor(x)
  <p class="hb-date">${basis}</p>
  <p class="hb-sub">${appMode?'검색 관심도 미반영':`인기 ${x.parts?.pop.toFixed(1)||'–'}`} /
  사용성 ${x.parts?.use.toFixed(1)||'–'} / 애정 ${x.parts?.love.toFixed(1)||'–'}</p>
- <p class="hb-sub">종합 지수 ${x.score?.toFixed(1)||'–'} · 이전 순위 ${data.previousRanks[x.id]||'–'} · 현재 ${x.rank}위</p>
- <p class="hb-sub">앱 평점 ${rating(x.metrics.rating)} · 평가 수 ${fmt(x.metrics.ratingCount)} · 다운로드 ${downloads(x.metrics.downloads)}</p>
+ <p class="hb-sub"><strong>종합 지수</strong> ${x.score?.toFixed(1)||'–'} · 이전 순위 ${data.previousRanks[x.id]||'–'} · 현재 ${x.rank}위</p>
+ <p class="hb-sub"><strong>앱 평점</strong> ${rating(x.metrics.rating)} · 평가 수 ${fmt(x.metrics.ratingCount)} · 다운로드 ${downloads(x.metrics.downloads)}</p>
  <p class="hb-date">공개 앱 지표 출처: ${source(x)}<br>다운로드는 공개 구간 하한값, 평점은 한국 지역 영문 페이지 기준입니다.</p></section>
  <section class="hb-panel"><h2>자주 묻는 질문</h2>${faqs(q)}</section>
  <section class="hb-panel"><h2>다른 웹하드도 비교해 보세요</h2><div class="hb-links">
