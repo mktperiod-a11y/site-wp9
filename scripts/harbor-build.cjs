@@ -92,7 +92,7 @@ function page(p,title,body,items=[],extra=[]){
 <link rel="canonical" href="${href(canonical)}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:image" content="${logoHref({logo:'assets/harbor-og.png'})}"><meta property="og:type" content="website">
 <link rel="icon" href="${href('assets/harbor-icon.svg')}" type="image/svg+xml">
-<link rel="icon" href="${href('assets/harbor-icon.ico')}">
+<link rel="icon" href="${href('favicon.ico')}" sizes="16x16 32x32 48x48"><link rel="icon" href="${href('assets/harbor-icon-96.png')}" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="${href('assets/harbor-icon-192.png')}">
 <link rel="preload" href="${href('assets/fonts/harbor-pretendard.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${href('assets/harbor.css')}?v=${styleVersion}">
@@ -221,6 +221,7 @@ page('404.html','페이지를 찾을 수 없습니다 | '+brand,hero('페이지�
 const paths=['','picks.html','criteria.html','terms.html',...rows.map(x=>'webhard/'+x.id+'/')];
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
  paths.map(p=>`<url><loc>${href(p)}</loc><lastmod>${data.updated}</lastmod></url>`).join('')+'</urlset>');
+fs.copyFileSync('assets/harbor-favicon.ico',out+'/favicon.ico');
 write('robots.txt',`User-agent: *\nAllow: /\nDisallow: ${new URL(base).pathname.replace(/\/$/,'')}/go/\nSitemap: ${href('sitemap.xml')}`);
 write('llms.txt',`# ${brand}\n\n웹하드 이용 환경과 공개 앱 지표 비교 안내.\n\n- [비교 목록](${href('')})\n- [기준](${href('criteria.html')})\n\n미수집 지표는 –로 표시. 별점은 편집 별점.`);
 fs.writeFileSync(out+'/.nojekyll','');
