@@ -422,3 +422,6 @@ color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;margin
 @media(max-width:360px){.hb-brand-sub{display:none}}
 #top10 .hb-card:nth-of-type(-n+3){border:1.5px solid #7f9ff0;background:#fff;box-shadow:0 4px 14px #315fdd17}
 #top10 .hb-card:nth-of-type(-n+3) .hb-number{color:var(--key)}
+.hb-card{position:relative;cursor:pointer}
+.hb-card .hb-name::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.hb-card .hb-button{position:relative;z-index:2}
