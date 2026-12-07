@@ -25,7 +25,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  if(width===360){const third=await page.locator('.hb-card').nth(2).boundingBox();assert(third.y+third.height<=780);}
  await page.screenshot({path:`checks/harbor-${width}.png`,fullPage:true});
  const encoded=await page.locator('a[href*="/go/"]').first().getAttribute('href');
- await page.goto(encoded);let redirected=false;
+ await page.goto(new URL(encoded,page.url()).href);let redirected=false;
  await page.route('https://ondisk.co.kr/**',r=>{redirected=true;return r.fulfill({status:200,body:'공식 연결 확인'})});
  await page.getByRole('button',{name:'공식 사이트 열기'}).click();await page.waitForTimeout(300);
  assert(redirected,'이동 경로');assert.equal(errors.length,0,errors.join('\n'));

@@ -104,7 +104,13 @@ ${scripts.map(s=>`<script type="application/ld+json">${s}</script>`).join('\n')}
 <br>카드 별점은 편집 별점입니다. 공개 지표가 없는 서비스의 목록 순서는 기존 순서를 유지합니다.
 </div></footer></body></html>`;
  // CSP attribute may wrap on whitespace, but must remain a single attribute value.
- write(p||'index.html',html);
+ const file=p||'index.html';
+ // Use page-relative links so pages keep working if the published path changes.
+ const prefix=file==='404.html'?null:('../'.repeat(file.split('/').length-1)||'./');
+ const rel=prefix?html.split(/(<script type="application\/ld\+json">[^]*?<\/script>)/).map(part=>
+  part.startsWith('<script')?part:part.split('\n').map(line=>/rel="canonical"|property="og:/.test(line)?line:
+  line.split(base+'/').join(prefix)).join('\n')).join(''):html;
+ write(file,rel);
 }
 const hero=(t,sub)=>`<section class="hb-hero"><span class="hb-eyebrow">WEBHARD GUIDE</span><h1>${t}</h1>
 <p class="hb-sub">${sub}</p><span class="hb-update"><span class="hb-live" aria-hidden="true"></span>업데이트 ${[data.updated,environments.checkedAt].sort().at(-1)}</span></section>`;
