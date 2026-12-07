@@ -124,7 +124,7 @@ ${environment(x)}</div>
 <span class="hb-rating-star" aria-hidden="true">★</span><strong>${x.stars.toFixed(1)}</strong>
 </div>${go(x)}</div></article>`;
 const comparison=`<section class="hb-panel" id="compare">${head('한눈에 비교하기',`Google Play · ${data.metricsDate||'미수집'} 수집`)}
-<table class="hb-table"><caption class="hb-date">다운로드는 공개 구간 하한값 · 평점은 한국 지역 영문 페이지 기준 · –는 미확인</caption>
+<table class="hb-table"><caption class="hb-date">–는 미확인</caption>
 <thead><tr>${['서비스','앱 평점','평가 수','다운로드',appMode?'앱 지수':'지수'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>
 <tbody>${rows.map(x=>`<tr><th scope="row"><a href="${href('webhard/'+x.id+'/')}">${x.name}</a></th>
 <td class="hb-app-rating"><span aria-hidden="true">★</span> ${rating(x.metrics.rating)}</td>
@@ -168,11 +168,10 @@ for(const x of rows){const q=[['맥에서도 이용할 수 있나요?',envFor(x)
  ${go(x)}</section>
  <section class="hb-panel"><h2>지수 구성과 공개 지표</h2>
  <p class="hb-date">${basis}</p>
- <p class="hb-sub">${appMode?'검색 관심도 미반영':`인기 ${x.parts?.pop.toFixed(1)||'–'}`} /
- 사용성 ${x.parts?.use.toFixed(1)||'–'} / 애정 ${x.parts?.love.toFixed(1)||'–'}</p>
+ <p class="hb-sub">${appMode?'검색 관심도 미반영':'검색 관심도 반영'}</p>
  <p class="hb-sub"><strong>종합 지수</strong> ${x.score?.toFixed(1)||'–'} · 이전 순위 ${data.previousRanks[x.id]||'–'} · 현재 ${x.rank}위</p>
  <p class="hb-sub"><strong>앱 평점</strong> ${rating(x.metrics.rating)} · 평가 수 ${fmt(x.metrics.ratingCount)} · 다운로드 ${downloads(x.metrics.downloads)}</p>
- <p class="hb-date">공개 앱 지표 출처: ${source(x)}<br>다운로드는 공개 구간 하한값, 평점은 한국 지역 영문 페이지 기준입니다.</p></section>
+ <p class="hb-date">공개 앱 지표 출처: ${source(x)}</p></section>
  <section class="hb-panel"><h2>자주 묻는 질문</h2>${faqs(q)}</section>
  <section class="hb-panel"><h2>다른 웹하드도 비교해 보세요</h2><div class="hb-links">
  ${rows.filter(y=>y.id!==x.id).slice(0,5).map(y=>`<a href="${href('webhard/'+y.id+'/')}">${y.name}</a>`).join('')}</div></section></div>`,q);
