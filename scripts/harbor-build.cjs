@@ -6,7 +6,7 @@ const {entries:benefitEntries,topSignups}=require('./harbor-benefits.cjs');
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
 const environments=JSON.parse(fs.readFileSync('data/environments.json','utf8'));
 const rows=rank(data),base=(process.env.SITE_URL||'https://site-url.invalid').replace(/\/$/,'');
-const brand='혜택나침반';const out='_site';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
+const brand='웹투피';const out='_site';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
 fs.cpSync('assets',out+'/assets',{recursive:true});
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const href=p=>base+'/'+p;

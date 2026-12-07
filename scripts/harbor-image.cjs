@@ -13,6 +13,6 @@ const fs=require('node:fs'),sharp=require('sharp');
  <text x="110" y="190" font-size="26" fill="#315fdd" font-family="sans-serif">WEBHARD GUIDE</text>
  <text x="110" y="300" font-size="58" fill="#182239" font-family="sans-serif">P2P사이트 · 웹하드 순위</text>
  <text x="110" y="380" font-size="32" fill="#57647a" font-family="sans-serif">10곳의 가입 혜택과 이용 조건 비교</text>
- <text x="110" y="480" font-size="26" fill="#315fdd" font-family="sans-serif">혜택나침반</text></svg>`;
+ <text x="110" y="480" font-size="26" fill="#315fdd" font-family="sans-serif">웹투피</text></svg>`;
  await sharp(Buffer.from(svg)).png().toFile('assets/harbor-og.png');
 })();
