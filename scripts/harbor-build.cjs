@@ -103,6 +103,7 @@ ${scripts.map(s=>`<script type="application/ld+json">${s}</script>`).join('\n')}
 <main class="hb-wrap">${body}</main><footer><div class="hb-wrap">${brand}(<span lang="en">Webhard to People</span>) · P2P사이트·웹하드 비교 안내
 <br>순위는 참고용이며 선택은 이용자 판단입니다. 지원 환경과 이용 조건은 공식 사이트에서 최종 확인하세요.
 <br>카드 별점은 편집 별점입니다. 공개 지표가 없는 서비스의 목록 순서는 기존 순서를 유지합니다.
+<br><a href="${href('terms.html')}">이용 안내·운영 원칙</a>
 </div></footer></body></html>`;
  // CSP attribute may wrap on whitespace, but must remain a single attribute value.
  const file=p||'index.html';
@@ -199,9 +200,29 @@ page('criteria.html','웹하드 순위 기준 | '+brand,hero('비교 기준을 �
  <h2>이용 전 체크리스트</h2><ul class="hb-list"><li>원하는 콘텐츠의 제공 여부와 저작권 계약</li>
  <li>지원 운영체제·프로그램 설치 여부·콘텐츠별 이용 제한</li><li>이용권 자동결제와 해지·환불 방법</li>
  <li>모바일 지원과 프로그램 설치 권한</li></ul><p class="hb-note">순위는 참고용, 선택은 이용자 판단입니다.</p></section>`);
+page('terms.html','이용 안내·운영 원칙 | '+brand,hero('이용 안내와 운영 원칙','웹투피를 이용하기 전에 알아두면 좋은 기본 안내입니다.')+
+ `<section class="hb-panel hb-narrow"><h2>1. 웹투피는 어떤 사이트인가요?</h2>
+<p>${brand}는 웹하드 서비스를 공개 정보로 정리해 비교하는 정보 사이트입니다. 웹하드 서비스를 직접 제공하거나 운영하지 않으며, 회원가입·결제·콘텐츠 제공의 당사자가 아닙니다.</p>
+<ul class="hb-list"><li>순위: 공개 앱 지표와 편집 기준으로 정리한 참고용 비교 정보</li><li>조건별 추천: 이용 환경에 맞는 서비스를 찾도록 돕는 안내</li><li>상세 페이지: 서비스별 이용 환경과 공개 지표 요약</li></ul>
+<h2>2. 정보는 참고용으로 활용해주세요</h2>
+<p>순위·별점·혜택·이용 환경 정보는 기준일과 수집 시점에 따라 정리한 내용입니다.</p>
+<ul class="hb-list"><li>서비스의 정책·요금·혜택 조건은 언제든 바뀔 수 있습니다.</li><li>이용 전에는 반드시 해당 서비스의 공식 안내를 확인해주세요.</li><li>사이트 정보만을 근거로 한 이용 결과에 대해서는 책임지지 않습니다.</li></ul>
+<h2>3. 외부 서비스 이동 안내</h2>
+<ul class="hb-list"><li>'사이트 바로가기'는 각 웹하드 공식 사이트로 이동합니다.</li><li>외부 사이트의 운영·콘텐츠·정책은 ${brand}와 무관하며, 이용 중 생긴 문제나 분쟁은 해당 서비스와 이용자 사이의 사항입니다.</li><li>일부 외부 링크에는 광고·제휴 관계가 포함될 수 있습니다. 제휴 여부는 순위 산정 지표에 반영하지 않습니다.</li></ul>
+<h2>4. 개인정보와 브라우저 저장소</h2>
+<ul class="hb-list"><li>${brand}는 회원가입·로그인·입력 양식이 없으며 이용자의 개인정보를 수집하지 않습니다.</li><li>현재 분석 도구·광고 추적 스크립트·쿠키를 사용하지 않습니다. 운영 방식이 바뀌면 이 페이지에 먼저 안내합니다.</li><li>이동한 외부 서비스에서 입력하는 개인정보는 해당 서비스의 개인정보처리방침을 따릅니다.</li></ul>
+<h2>5. 정보 수정과 제휴</h2>
+<p>혜택이나 운영 정보가 바뀐 경우 공식 출처를 확인한 뒤 반영합니다. 확인되지 않은 지급액·기간·진행 여부는 확정하여 표시하지 않습니다.</p>
+<h2>6. 삼가주세요</h2>
+<ul class="hb-list"><li>사이트 운영을 방해하는 과도한 접근이나 자동화 수집</li><li>사이트 내용을 이용한 허위 정보 유포</li><li>타인의 권리를 침해하거나 불법 콘텐츠를 유도하는 행위</li></ul>
+<h2>7. 콘텐츠 이용</h2>
+<ul class="hb-list"><li>글·표·이미지 등 사이트 콘텐츠는 ${brand} 또는 정당한 권리자에게 귀속됩니다. 각 서비스 로고의 권리는 해당 서비스에 있습니다.</li><li>개인적인 참고 목적의 열람과 출처를 밝힌 인용은 가능합니다.</li><li>무단 복제·재배포·상업적 이용은 삼가주세요.</li></ul>
+<h2>8. 운영 변경과 책임 범위</h2>
+<ul class="hb-list"><li>더 나은 정보 제공을 위해 구성과 내용을 예고 없이 바꾸거나 일시 중단할 수 있습니다.</li><li>정보 이용에 따른 최종 판단과 책임은 이용자에게 있으며, 오류나 누락을 완전히 보장하지는 않습니다.</li><li>이 안내는 필요에 따라 수정될 수 있으며, 변경 내용은 이 페이지에 반영합니다.</li></ul>
+<p class="hb-note">시행일 2026-12-07</p></section>`);
 page('404.html','페이지를 찾을 수 없습니다 | '+brand,hero('페이지를 찾을 수 없어요','주소가 바뀌었거나 존재하지 않는 페이지입니다.')+
  `<a class="hb-button" href="${href('')}">홈으로 돌아가기</a>`);
-const paths=['','picks.html','criteria.html',...rows.map(x=>'webhard/'+x.id+'/')];
+const paths=['','picks.html','criteria.html','terms.html',...rows.map(x=>'webhard/'+x.id+'/')];
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
  paths.map(p=>`<url><loc>${href(p)}</loc><lastmod>${data.updated}</lastmod></url>`).join('')+'</urlset>');
 write('robots.txt',`User-agent: *\nAllow: /\nDisallow: ${new URL(base).pathname.replace(/\/$/,'')}/go/\nSitemap: ${href('sitemap.xml')}`);
