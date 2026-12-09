@@ -178,7 +178,7 @@ for(const x of rows){const q=[['맥에서도 이용할 수 있나요?',envFor(x)
  ${rows.filter(y=>y.id!==x.id).slice(0,5).map(y=>`<a href="${href('webhard/'+y.id+'/')}">${y.name}</a>`).join('')}</div></section></div>`,q);
  const encoded=Buffer.from(x.goUrl||x.url).toString('base64').split('').reverse().join('');
  page(`go/${x.id}/index.html`,`${x.name} 공식 사이트로 이동`,hero('공식 사이트로 이동',`${x.name}의 이용 조건을 확인해 주세요.`)+
- `<section class="hb-panel"><p class="hb-sub">아래 버튼을 누르면 공식 사이트로 이동합니다.</p>
+ `<section class="hb-panel"><p class="hb-sub">공식 사이트로 이동하고 있습니다. 자동으로 이동하지 않으면 아래 버튼을 눌러주세요.</p>
  <button class="hb-button" type="button" data-destination="${encoded}">공식 사이트 열기 ↗</button>
  <noscript><p>외부 사이트 연결에는 자바스크립트가 필요합니다. 공식 사이트를 직접 검색해 주세요.</p></noscript></section>
  <script src="${href('assets/harbor-go.js')}"></script>`);
