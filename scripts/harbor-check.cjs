@@ -16,6 +16,7 @@ const rows=rank(data);assert.equal(rows.length,10);assert.deepEqual(rows,rank(da
 for(const x of data.webhards){
  assert(!excluded.some(s=>JSON.stringify(x).toLowerCase().includes(s.toLowerCase())),'차단 서비스');
  assert(x.status!=='ready'||/^https:\/\//.test(x.url));
+ assert(!x.goUrl||new URL(x.goUrl).protocol==='https:'&&new URL(x.goUrl).hostname.replace(/^www\./,'')===new URL(x.url).hostname.replace(/^www\./,''),`이동 주소 도메인 ${x.id}`);
  assert(x.benefits.filter(b=>b.kind==='join').length<=1);
  assert(x.benefits.filter(b=>b.kind==='event').length<=2);
  for(const b of x.benefits){assert(b.text.length<=22);assert(!/(지급|진행 중|~시)$/.test(b.text));}
@@ -80,7 +81,7 @@ for(const f of walk('_site')){
  if(f.endsWith('.html')){
   assert(!/href="https:\/\/play\.google\.com/.test(s),'스토어 직접 링크 노출');
   assert(s.includes('Content-Security-Policy'));assert(s.includes('no-referrer'));
-  for(const x of data.webhards)assert(!s.includes(x.url),`외부 주소 노출 ${f}`);
+  for(const x of data.webhards)for(const u of [x.url,x.goUrl].filter(Boolean))assert(!s.includes(u),`외부 주소 노출 ${f}`);
   for(const m of s.matchAll(/href="([^"]+)"[^>]*>사이트 바로가기/g))assert(/\/go\/[^/]+\//.test(m[1]));
  }
 }

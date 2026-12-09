@@ -17,7 +17,7 @@ scripts/는 빌드·규칙·화면 검사, _site/는 배포 결과물이다.
 
 webhards.json: updated, metricsDate, rankLimit, minScore, weights,
 weeklyAdjust, maxRank, previousRanks, webhards 배열을 사용한다.
-서비스는 id, name, status, url, logo, color, reason, tags, benefits,
+서비스는 id, name, status, url, goUrl(선택: 이동 페이지 전용 연결 주소, 공식 도메인만), logo, color, reason, tags, benefits,
 metrics를 가진다. 모르는 지표는 null, 모르는 주소는 pending으로 둔다.
 앱 공개 지표는 실제 Google Play 페이지에서 수집한다. collect:apps 명령으로 갱신한다.
 현재 scoringMode는 app이며 검색 관심도는 미반영이다. 화면에서도 이를 명시한다.
