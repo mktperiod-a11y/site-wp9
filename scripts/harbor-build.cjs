@@ -10,6 +10,7 @@ const brand='웹투피';const out='_site';fs.rmSync(out,{recursive:true,force:tr
 fs.cpSync('assets',out+'/assets',{recursive:true});
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const href=p=>base+'/'+p;
+const verHref=(pub,src=pub)=>href(pub)+'?v='+crypto.createHash('sha256').update(fs.readFileSync(src)).digest('hex').slice(0,12);
 const logoHref=x=>href(x.logo)+'?v='+crypto.createHash('sha256')
  .update(fs.readFileSync(x.logo)).digest('hex').slice(0,12);
 const styleVersion=crypto.createHash('sha256').update(fs.readFileSync('assets/harbor.css'))
@@ -91,9 +92,9 @@ function page(p,title,body,items=[],extra=[]){
 <meta name="description" content="웹하드 10곳의 이용 환경과 공개 지표를 비교하고 이용 조건을 확인하세요.">
 <link rel="canonical" href="${href(canonical)}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:image" content="${logoHref({logo:'assets/harbor-og.png'})}"><meta property="og:type" content="website">
-<link rel="icon" href="${href('assets/harbor-icon.svg')}" type="image/svg+xml">
-<link rel="icon" href="${href('favicon.ico')}" sizes="16x16 32x32 48x48"><link rel="icon" href="${href('assets/harbor-icon-96.png')}" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="${href('assets/harbor-icon-192.png')}">
+<link rel="icon" href="${verHref('favicon.ico','assets/harbor-favicon.ico')}" sizes="48x48"><link rel="icon" href="${verHref('assets/harbor-icon-96.png')}" type="image/png" sizes="96x96">
+<link rel="icon" href="${verHref('assets/harbor-icon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${verHref('assets/harbor-icon-192.png')}">
 <link rel="preload" href="${href('assets/fonts/harbor-pretendard.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${href('assets/harbor.css')}?v=${styleVersion}">
 ${scripts.map(s=>`<script type="application/ld+json">${s}</script>`).join('\n')}</head><body>
