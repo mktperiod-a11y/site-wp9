@@ -117,13 +117,13 @@ ${scripts.map(s=>`<script type="application/ld+json">${s}</script>`).join('\n')}
 }
 const hero=(t,sub)=>`<section class="hb-hero"><span class="hb-eyebrow">WEBHARD GUIDE</span><h1>${t}</h1>
 <p class="hb-sub">${sub}</p><span class="hb-update"><span class="hb-live" aria-hidden="true"></span>업데이트 ${[data.updated,environments.checkedAt].sort().at(-1)}</span></section>`;
-const card=x=>`<article class="hb-card"><div class="hb-number">${x.rank}<span class="hb-move">${move(x)}</span></div>
+const card=(x,o={})=>`<article class="hb-card"><div class="hb-number">${o.n??x.rank}${o.n?'':`<span class="hb-move">${move(x)}</span>`}</div>
 <a href="${href('webhard/'+x.id+'/')}"><img class="hb-logo" src="${logoHref(x)}" alt="${esc(x.name)} 로고" width="96" height="42"></a>
 <div><a class="hb-name" href="${href('webhard/'+x.id+'/')}">${esc(x.name)}</a>
 ${environment(x)}</div>
-<div class="hb-card-action"><div class="hb-rating" aria-label="편집 별점 ${x.stars.toFixed(1)}점">
+<div class="hb-card-action">${o.metric?`<div class="hb-rating hb-metric"><small>${o.metric[0]}</small><strong>${o.metric[1]}</strong></div>`:`<div class="hb-rating" aria-label="편집 별점 ${x.stars.toFixed(1)}점">
 <span class="hb-rating-star" aria-hidden="true">★</span><strong>${x.stars.toFixed(1)}</strong>
-</div>${go(x)}</div></article>`;
+</div>`}${go(x)}</div></article>`;
 const comparison=`<section class="hb-panel" id="compare">${head('한눈에 비교하기',`Google Play · ${data.metricsDate||'미수집'} 수집`)}
 <table class="hb-table"><caption class="hb-date">–는 미확인</caption>
 <thead><tr>${['서비스','앱 평점','평가 수','다운로드',appMode?'앱 지수':'지수'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>
@@ -183,11 +183,13 @@ for(const x of rows){const q=[['맥에서도 이용할 수 있나요?',envFor(x)
  <noscript><p>외부 사이트 연결에는 자바스크립트가 필요합니다. 공식 사이트를 직접 검색해 주세요.</p></noscript></section>
  <script src="${href('assets/harbor-go.js')}"></script>`);
 }
-const groups=[['맥 전용 다운로드 프로그램 안내',rows.filter(x=>envFor(x).macStatus==='program')],
- ['앱 평점 비교',rows.filter(x=>x.metrics.rating!=null).sort((a,b)=>b.metrics.rating-a.metrics.rating)],
- ['다운로드 비교',rows.filter(x=>x.metrics.downloads!=null).sort((a,b)=>b.metrics.downloads-a.metrics.downloads)]];
-page('picks.html','조건별 웹하드 추천 | '+brand,hero('내 조건에 맞는 웹하드','공식 맥 프로그램 안내와 공개 앱 지표로 비교하세요. 맥 다운로드에는 전용 프로그램이 필요합니다.')+
- groups.filter(([,v])=>v.length>=2).map(([t,v])=>`<section class="hb-panel"><h2>${t}</h2>${v.map(card).join('')}</section>`).join('')+
+const byRating=(a,b)=>b.metrics.rating-a.metrics.rating;
+const appRating=x=>['앱 평점',`★ ${rating(x.metrics.rating)}`];
+const groups=[['맥(Mac)에서 쓰려면','Mac 전용 프로그램 확인 · 앱 평점 높은 순','공식 macOS 다운로드 프로그램이 확인된 곳입니다. 번호는 이 목록 안에서의 순서입니다.',rows.filter(x=>envFor(x).macStatus==='program').sort((a,b)=>(b.metrics.rating??-1)-(a.metrics.rating??-1)),appRating],
+ ['앱 평점이 높은 곳','Google Play 앱 평점 높은 순','번호는 앱 평점 순서이며 홈의 전체 순위와 다릅니다. 같은 평점은 홈 순위 순서로 정렬했습니다.',rows.filter(x=>x.metrics.rating!=null).sort(byRating),appRating],
+ ['앱 다운로드가 많은 곳','Google Play 다운로드 많은 순','번호는 다운로드 구간 순서이며 홈의 전체 순위와 다릅니다. 다운로드는 공개 구간 하한값입니다.',rows.filter(x=>x.metrics.downloads!=null).sort((a,b)=>b.metrics.downloads-a.metrics.downloads),x=>['다운로드',downloads(x.metrics.downloads)]]];
+page('picks.html','조건별 웹하드 추천 | '+brand,hero('내 조건에 맞는 웹하드','원하는 조건별로 서비스를 다시 정렬했습니다. 각 목록의 번호는 그 조건 안에서의 순서입니다.')+
+ groups.filter(([,,,v])=>v.length>=2).map(([t,meta,desc,v,metric])=>`<section class="hb-panel">${head(t,meta)}<p class="hb-sub">${desc}</p>${v.map((x,i)=>card(x,{n:i+1,metric:metric(x)})).join('')}</section>`).join('')+
  `<section class="hb-panel"><h2>혜택 유형으로 찾아보기</h2><p class="hb-sub">운영 자료의 등록 내용으로 분류했습니다. 현재 진행 여부는 각 공식 사이트에서 확인하세요.</p>
  ${[['가입 포인트 안내',b=>b.kind==='join'],['앱 설치 보상 안내',b=>b.text.includes('앱 설치')],['페이백 안내',b=>b.text.includes('페이백')]].map(([label,match])=>{const selected=rows.filter(x=>benefitsFor(x).some(match));return selected.length?`<h3>${label}</h3>${selected.map(x=>`<article><a href="${href('webhard/'+x.id+'/')}">${esc(x.name)}</a>${benefitList(x,match)}</article>`).join('')}`:'';}).join('')}</section>`);
 page('criteria.html','웹하드 순위 기준 | '+brand,hero('비교 기준을 확인하세요','숫자의 의미와 이용 전 확인할 조건을 안내합니다.')+
