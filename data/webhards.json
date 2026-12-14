@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07",
-  "metricsDate": "2026-11-27",
+  "updated": "2026-12-14",
+  "metricsDate": "2026-12-14",
   "rankLimit": 10,
   "minScore": 3.5,
   "weights": {
@@ -48,14 +48,14 @@
         "playApp": "com.ondisk.mobile4v18M",
         "downloads": 500000,
         "rating": 4.8,
-        "ratingCount": 15413,
+        "ratingCount": 15485,
         "search": null,
         "searchChange": null
       },
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=com.ondisk.mobile4v18M&hl=en&gl=KR",
-        "collectedAt": "2026-11-27",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
@@ -83,14 +83,14 @@
         "playApp": "com.kdisk.mobileapp5",
         "downloads": 50000,
         "rating": 4.9,
-        "ratingCount": 620,
+        "ratingCount": 623,
         "search": null,
         "searchChange": null
       },
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=com.kdisk.mobileapp5&hl=en&gl=KR",
-        "collectedAt": "2026-12-07",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
@@ -112,14 +112,14 @@
         "playApp": "kr.co.icoxs.mobile.filejo",
         "downloads": 100000,
         "rating": 3.5,
-        "ratingCount": 442,
+        "ratingCount": 441,
         "search": null,
         "searchChange": null
       },
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=kr.co.icoxs.mobile.filejo&hl=en&gl=KR",
-        "collectedAt": "2026-12-07",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
@@ -141,14 +141,14 @@
         "playApp": "com.mnt.aos.yesfile.shortcuts",
         "downloads": 500000,
         "rating": 3.8,
-        "ratingCount": 1624,
+        "ratingCount": 1625,
         "search": null,
         "searchChange": null
       },
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=com.mnt.aos.yesfile.shortcuts&hl=en&gl=KR",
-        "collectedAt": "2026-12-07",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
@@ -170,14 +170,14 @@
         "playApp": "com.is.filesun.version4",
         "downloads": 500000,
         "rating": 4.7,
-        "ratingCount": 15175,
+        "ratingCount": 15222,
         "search": null,
         "searchChange": null
       },
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=com.is.filesun.version4&hl=en&gl=KR",
-        "collectedAt": "2026-12-07",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
@@ -199,14 +199,14 @@
         "playApp": "com.filekukiv6",
         "downloads": 50000,
         "rating": 4.6,
-        "ratingCount": 1211,
+        "ratingCount": 1216,
         "search": null,
         "searchChange": null
       },
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=com.filekukiv6&hl=en&gl=KR",
-        "collectedAt": "2026-12-07",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
@@ -235,7 +235,7 @@
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=com.FNoriShopGo&hl=en&gl=KR",
-        "collectedAt": "2026-12-07",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
@@ -257,14 +257,14 @@
         "playApp": "com.WeGoGoGoGo",
         "downloads": 100000,
         "rating": 3.5,
-        "ratingCount": 265,
+        "ratingCount": 267,
         "search": null,
         "searchChange": null
       },
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=com.WeGoGoGoGo&hl=en&gl=KR",
-        "collectedAt": "2026-12-07",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
@@ -293,7 +293,7 @@
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=com.winpeople.filebogo&hl=en&gl=KR",
-        "collectedAt": "2026-12-07",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
@@ -314,15 +314,15 @@
       "metrics": {
         "playApp": "com.me.filestar2",
         "downloads": 10000,
-        "rating": 3.8,
-        "ratingCount": 23,
+        "rating": 3.7,
+        "ratingCount": 24,
         "search": null,
         "searchChange": null
       },
       "verifiedDate": "2026-11-27",
       "metricsSource": {
         "url": "https://play.google.com/store/apps/details?id=com.me.filestar2&hl=en&gl=KR",
-        "collectedAt": "2026-12-07",
+        "collectedAt": "2026-12-14",
         "locale": "en-KR",
         "downloadsType": "lower-bound",
         "ratingType": "aggregateRating"
