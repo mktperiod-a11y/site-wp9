@@ -45,7 +45,7 @@ metricsSource는 원본 URL·수집일·지역·수치 유형을 담는다. 수�
 운영 도메인(w2p.kr) 빌드에서만 넣고 실행 시 hostname이 w2p.kr일 때만 보낸다. /go/ 이동 페이지와 404에는 넣지 않는다.
 GTM 컨테이너는 넣지 않는다. 웹하드 클릭 이벤트는 go_service(service·placement·rank·link_type)만 쓰고,
 filecookie는 GA에 filekuki로 보낸다. 추가 이벤트는 select_service(상세 이동: service·placement·rank), view_area(area·via), select_section, faq_open뿐이다. 매개변수에 개인정보를 넣지 않는다.
-GA 관리 설정값(사무실 IP 등)은 코드·문서에 넣지 않는다. 개인정보처리방침은 /privacy.html이다.
+GA 관리 설정값(사무실 IP 등)은 코드·문서에 넣지 않는다.
 업체 주소는 이동 페이지의 뒤집은 base64 값으로만 배포한다.
 
 실명·계정·저장소 식별자·이메일·로컬 경로를 소스·결과물·메시지에 쓰지 않는다.

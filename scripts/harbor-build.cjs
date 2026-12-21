@@ -116,7 +116,7 @@ ${scripts.map(s=>`<script type="application/ld+json">${s}</script>`).join('\n')}
 <main class="hb-wrap">${body}</main><footer><div class="hb-wrap">${brand}(<span lang="en">Webhard to People</span>) · P2P사이트·웹하드 비교 안내
 <br>순위는 참고용이며 선택은 이용자 판단입니다. 지원 환경과 이용 조건은 공식 사이트에서 최종 확인하세요.
 <br>카드 별점은 편집 별점입니다. 공개 지표가 없는 서비스의 목록 순서는 기존 순서를 유지합니다.
-<br><a href="${href('terms.html')}">이용 안내·운영 원칙</a> · <a href="${href('privacy.html')}">개인정보처리방침</a>
+<br><a href="${href('terms.html')}">이용 안내·운영 원칙</a>
 </div></footer></body></html>`;
  // CSP attribute may wrap on whitespace, but must remain a single attribute value.
  const file=p||'index.html';
@@ -220,7 +220,7 @@ page('terms.html','이용 안내·운영 원칙 | '+brand,hero('이용 안내와
 <h2>3. 외부 서비스 이동 안내</h2>
 <ul class="hb-list"><li>'사이트 바로가기'는 각 웹하드 공식 사이트로 이동합니다.</li><li>외부 사이트의 운영·콘텐츠·정책은 ${brand}와 무관하며, 이용 중 생긴 문제나 분쟁은 해당 서비스와 이용자 사이의 사항입니다.</li><li>일부 외부 링크에는 광고·제휴 관계가 포함될 수 있습니다. 제휴 여부는 순위 산정 지표에 반영하지 않습니다.</li></ul>
 <h2>4. 개인정보와 브라우저 저장소</h2>
-<ul class="hb-list"><li>${brand}는 회원가입·로그인·입력 양식이 없어 이름·연락처 같은 개인정보를 직접 받지 않습니다.</li><li>방문 통계를 위해 Google 애널리틱스(GA4)와 그 쿠키를 사용합니다. 수집 항목과 거부 방법은 <a href="${href('privacy.html')}">개인정보처리방침</a>에서 확인할 수 있습니다. 광고 추적 스크립트는 사용하지 않습니다.</li><li>이동한 외부 서비스에서 입력하는 개인정보는 해당 서비스의 개인정보처리방침을 따릅니다.</li></ul>
+<ul class="hb-list"><li>${brand}는 회원가입·로그인·입력 양식이 없어 이름·연락처 같은 개인정보를 직접 받지 않습니다.</li><li>방문 통계를 위해 Google 애널리틱스(GA4)와 그 쿠키를 사용합니다. 광고 추적 스크립트는 사용하지 않습니다.</li><li>이동한 외부 서비스에서 입력하는 개인정보는 해당 서비스의 개인정보처리방침을 따릅니다.</li></ul>
 <h2>5. 정보 수정과 제휴</h2>
 <p>혜택이나 운영 정보가 바뀐 경우 공식 출처를 확인한 뒤 반영합니다. 확인되지 않은 지급액·기간·진행 여부는 확정하여 표시하지 않습니다.</p>
 <h2>6. 금지 행위</h2>
@@ -231,31 +231,9 @@ page('terms.html','이용 안내·운영 원칙 | '+brand,hero('이용 안내와
 <h2>8. 운영 변경과 책임 범위</h2>
 <ul class="hb-list"><li>더 나은 정보 제공을 위해 구성과 내용을 예고 없이 바꾸거나 일시 중단할 수 있습니다.</li><li>정보 이용에 따른 최종 판단과 책임은 이용자에게 있으며, 오류나 누락을 완전히 보장하지는 않습니다.</li><li>이 안내는 필요에 따라 수정될 수 있으며, 변경 내용은 이 페이지에 반영합니다.</li></ul>
 <p class="hb-note">시행일 2026-12-07</p></section>`);
-page('privacy.html','개인정보처리방침 | '+brand,hero('개인정보처리방침','웹투피가 방문 통계를 위해 처리하는 정보와 거부 방법을 안내합니다.')+
- `<section class="hb-panel hb-narrow"><h2>1. 처리하는 정보</h2>
-<p>${brand}는 회원가입·로그인·입력 양식이 없어 이름·이메일·전화번호 같은 정보를 직접 받지 않습니다. 사이트 개선을 위해 Google 애널리틱스 4(GA4)로 아래 방문 정보를 처리합니다.</p>
-<ul class="hb-list"><li>방문한 페이지 주소와 제목, 이전 페이지(유입 경로), 방문 일시</li><li>스크롤, 외부 링크 클릭, '사이트 바로가기' 클릭(어느 웹하드를 어느 위치에서 눌렀는지), 자주 묻는 질문 열기, 상세 정보 링크 클릭(어느 웹하드를 어느 목록의 몇 번째에서 눌렀는지), 홈 섹션 탭 이동, 홈의 각 영역이 화면에 보였는지와 탭·스크롤 중 어떤 방식으로 도달했는지</li><li>브라우저·운영체제·기기 종류, 화면 크기, 언어, 대략적인 지역(국가·도시 수준)</li><li>쿠키에 저장되는 무작위 식별값(이용자를 구분하기 위한 값으로, 이름이나 연락처와 연결하지 않습니다)</li></ul>
-<p>GA4는 IP 주소를 저장하지 않으며, ${brand}는 이벤트 정보에 이름·이메일·IP 같은 개인정보를 넣지 않습니다.</p>
-<h2>2. 이용 목적</h2>
-<ul class="hb-list"><li>어떤 페이지와 비교 정보가 도움이 되는지 파악해 내용과 화면을 개선</li><li>'사이트 바로가기' 이용 현황 집계(제휴 성과 확인 포함)</li></ul>
-<h2>3. 쿠키</h2>
-<ul class="hb-list"><li>GA4는 <code>_ga</code>, <code>_ga_&lt;측정 ID&gt;</code> 쿠키를 사용해 방문자와 방문 세션을 구분합니다. 쿠키는 최대 2년 동안 브라우저에 남을 수 있습니다.</li><li>광고·리타기팅 쿠키는 사용하지 않습니다.</li></ul>
-<h2>4. 보관 기간</h2>
-<p>GA4에 수집된 이벤트 단위 정보는 14개월 동안 보관한 뒤 자동으로 삭제됩니다. 집계된 통계 보고서는 이 기간 이후에도 남을 수 있습니다.</p>
-<h2>5. 국외 이전(처리 위탁)</h2>
-<ul class="hb-list"><li>받는 자: Google LLC</li><li>이전 국가: 미국 등 Google이 운영하는 서버 소재 국가</li><li>이전 항목: 위 1번의 방문 정보와 쿠키 식별값</li><li>이전 시기와 방법: 페이지를 열거나 버튼을 누를 때 인터넷으로 전송</li><li>이용 목적과 보관 기간: 위 2번·4번과 같음</li></ul>
-<h2>6. 거부 방법</h2>
-<ul class="hb-list"><li>브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있습니다. 차단해도 사이트 이용에는 지장이 없습니다.</li><li>Google 애널리틱스 차단 브라우저 부가기능(Google Analytics Opt-out Add-on)을 설치하면 수집되지 않습니다.</li><li>광고 차단 확장 프로그램이나 브라우저의 추적 방지 기능으로도 거부할 수 있습니다.</li></ul>
-<h2>7. 외부 사이트</h2>
-<p>'사이트 바로가기'로 이동한 웹하드 사이트에서 입력하는 개인정보는 해당 서비스의 개인정보처리방침을 따릅니다.</p>
-<h2>8. 개인정보 보호책임자와 문의</h2>
-<p>보호책임자와 문의처는 정해지는 대로 이 페이지에 안내합니다.</p>
-<h2>9. 변경 안내</h2>
-<p>이 방침이 바뀌면 이 페이지에 반영하고 시행일을 함께 표시합니다.</p>
-<p class="hb-note">시행일 2026-12-21</p></section>`);
 page('404.html','페이지를 찾을 수 없습니다 | '+brand,hero('페이지를 찾을 수 없어요','주소가 바뀌었거나 존재하지 않는 페이지입니다.')+
  `<a class="hb-button" href="${href('')}">홈으로 돌아가기</a>`);
-const paths=['','picks.html','criteria.html','terms.html','privacy.html',...rows.map(x=>'webhard/'+x.id+'/')];
+const paths=['','picks.html','criteria.html','terms.html',...rows.map(x=>'webhard/'+x.id+'/')];
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
  paths.map(p=>`<url><loc>${href(p)}</loc><lastmod>${data.updated}</lastmod></url>`).join('')+'</urlset>');
 fs.copyFileSync('assets/harbor-favicon.ico',out+'/favicon.ico');
