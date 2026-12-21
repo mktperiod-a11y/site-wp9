@@ -83,6 +83,19 @@ for(const f of walk('_site')){
   assert(s.includes('Content-Security-Policy'));assert(s.includes('no-referrer'));
   for(const x of data.webhards)for(const u of [x.url,x.goUrl].filter(Boolean))assert(!s.includes(u),`외부 주소 노출 ${f}`);
   for(const m of s.matchAll(/href="([^"]+)"[^>]*>사이트 바로가기/g))assert(/\/go\/[^/]+\//.test(m[1]));
+  const isGoOr404=/_site\/(go\/|404\.html)/.test(f);
+  if(isGoOr404)assert(!/googletagmanager|harbor-ga\.js/.test(s),`GA 금지 페이지 ${f}`);
+  assert(!/GTM-[A-Z0-9]+/.test(s),`GTM 컨테이너 ${f}`);
+  for(const m of s.matchAll(/<a [^>]*data-ga-service="([^"]+)"[^>]*>/g)){
+   const a=m[0];assert(/target="_blank"/.test(a)&&/\(새 창\)/.test(s),`새 창 ${f}`);
+   assert(['ondisk','kdisk','filesun','yesfile','filebogo','filekuki','filenori','filejo','wedisk','filestar'].includes(m[1]),`GA service ${m[1]}`);
+   assert(/data-ga-placement="(home_top10|home_side_benefit|picks_mac|picks_rating|picks_download|detail_environment|detail_benefit)"/.test(a),`GA placement ${f}`);
+   assert(/data-ga-link="(affiliate|normal)"/.test(a),`GA link_type ${f}`);
+  }
+  for(const m of s.matchAll(/<a [^>]*data-ga-detail="([^"]+)"[^>]*>/g)){
+   assert(['ondisk','kdisk','filesun','yesfile','filebogo','filekuki','filenori','filejo','wedisk','filestar'].includes(m[1]),`GA detail service ${m[1]}`);
+   assert(/data-ga-placement="(home_top10|home_side_benefit|home_compare|home_benefits|picks_mac|picks_rating|picks_download)"/.test(m[0]),`GA detail placement ${f}`);
+  }
  }
 }
 for(const f of walk('.').filter(f=>!/(node_modules|\.git\/|_site\/|checks\/)/.test(f))){

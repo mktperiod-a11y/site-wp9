@@ -35,6 +35,7 @@ jobs:
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          GA_ID: ${{ vars.GA_ID }}
       - run: npm test
         env:
           PRIVACY_PATTERNS: ${{ secrets.PRIVACY_PATTERNS }}
