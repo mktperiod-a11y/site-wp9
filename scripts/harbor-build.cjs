@@ -56,7 +56,7 @@ const benefitsTable=`<section class="hb-panel" id="benefits" data-ga-area="home_
 <p class="hb-sub">운영 자료에 등록된 혜택입니다.${anyUnverified?' <strong class="hb-status">현재 조건 확인이 필요합니다.</strong>':''} 자세한 내용은 공식 사이트에서 확인해주세요.</p>
 <div class="hb-benefit-scroll"><table class="hb-table hb-benefit-table"><caption class="hb-date">포인트 단위가 서로 달라 금액 순위가 아닙니다.</caption>
 <thead><tr><th scope="col">서비스</th><th scope="col">가입 혜택</th><th scope="col">이벤트</th>${anyVerified?'<th scope="col">확인 상태</th>':''}</tr></thead>
-<tbody>${rows.map((x,i)=>`<tr><th scope="row"><a href="${href('webhard/'+x.id+'/')}" data-ga-detail="${gaService(x.id)}" data-ga-placement="home_benefits" data-ga-rank="${i+1}">${esc(x.name)}</a></th>
+<tbody>${rows.map((x,i)=>`<tr><th scope="row"><a href="${href('webhard/'+x.id+'/')}" data-ga-detail="${gaService(x.id)}" data-ga-placement="home_benefits" data-ga-row="${i+1}">${esc(x.name)}</a></th>
 ${['join','event'].map(kind=>`<td${kind==='join'?' class="hb-join"':''}>${benefitsFor(x).filter(b=>b.kind===kind).map(b=>esc(b.text)).join('<br>')||'<span class="hb-none">–</span>'}</td>`).join('')}
 ${anyVerified?`<td>${benefitsFor(x).length?(benefitsFor(x).every(b=>b.verified)?'공식 확인':'현재 조건 확인 필요'):'미등록'}</td>`:''}</tr>`).join('')}</tbody></table></div></section>`;
 const move=x=>{const old=data.previousRanks[x.id];return old==null?'NEW':old===x.rank?'–':
@@ -130,8 +130,8 @@ ${scripts.map(s=>`<script type="application/ld+json">${s}</script>`).join('\n')}
 const hero=(t,sub)=>`<section class="hb-hero"><span class="hb-eyebrow">WEBHARD GUIDE</span><h1>${t}</h1>
 <p class="hb-sub">${sub}</p><span class="hb-update"><span class="hb-live" aria-hidden="true"></span>업데이트 ${[data.updated,environments.checkedAt].sort().at(-1)}</span></section>`;
 const card=(x,o={})=>`<article class="hb-card"><div class="hb-number">${o.n??x.rank}${o.n?'':`<span class="hb-move">${move(x)}</span>`}</div>
-<a href="${href('webhard/'+x.id+'/')}" data-ga-detail="${gaService(x.id)}" data-ga-placement="${o.placement||'home_top10'}" data-ga-rank="${o.n??x.rank}"><img class="hb-logo" src="${logoHref(x)}" alt="${esc(x.name)} 로고" width="96" height="42"></a>
-<div><a class="hb-name" href="${href('webhard/'+x.id+'/')}" data-ga-detail="${gaService(x.id)}" data-ga-placement="${o.placement||'home_top10'}" data-ga-rank="${o.n??x.rank}">${esc(x.name)}</a>
+<a href="${href('webhard/'+x.id+'/')}" data-ga-detail="${gaService(x.id)}" data-ga-placement="${o.placement||'home_top10'}" data-ga-row="${o.n??x.rank}"><img class="hb-logo" src="${logoHref(x)}" alt="${esc(x.name)} 로고" width="96" height="42"></a>
+<div><a class="hb-name" href="${href('webhard/'+x.id+'/')}" data-ga-detail="${gaService(x.id)}" data-ga-placement="${o.placement||'home_top10'}" data-ga-row="${o.n??x.rank}">${esc(x.name)}</a>
 ${environment(x)}</div>
 <div class="hb-card-action">${o.metric?`<div class="hb-rating hb-metric"><small>${o.metric[0]}</small><strong>${o.metric[1]}</strong></div>`:`<div class="hb-rating" aria-label="편집 별점 ${x.stars.toFixed(1)}점">
 <span class="hb-rating-star" aria-hidden="true">★</span><strong>${x.stars.toFixed(1)}</strong>
@@ -139,7 +139,7 @@ ${environment(x)}</div>
 const comparison=`<section class="hb-panel" id="compare" data-ga-area="home_compare">${head('한눈에 비교하기',`Google Play · ${data.metricsDate||'미수집'} 수집`)}
 <table class="hb-table"><caption class="hb-date">–는 미확인</caption>
 <thead><tr>${['서비스','앱 평점','평가 수','다운로드',appMode?'앱 지수':'지수'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>
-<tbody>${rows.map((x,i)=>`<tr><th scope="row"><a href="${href('webhard/'+x.id+'/')}" data-ga-detail="${gaService(x.id)}" data-ga-placement="home_compare" data-ga-rank="${i+1}">${x.name}</a></th>
+<tbody>${rows.map((x,i)=>`<tr><th scope="row"><a href="${href('webhard/'+x.id+'/')}" data-ga-detail="${gaService(x.id)}" data-ga-placement="home_compare" data-ga-row="${i+1}">${x.name}</a></th>
 <td class="hb-app-rating"><span aria-hidden="true">★</span> ${rating(x.metrics.rating)}</td>
 <td>${fmt(x.metrics.ratingCount)}</td><td>${downloads(x.metrics.downloads)}</td><td>${x.score==null?'–':x.score.toFixed(1)}</td></tr>`).join('')}</tbody></table></section>`;
 fs.appendFileSync(out+'/assets/harbor.css','\n'+rows.filter(x=>x.score!=null).map(x=>`.hb-bar-${x.id}{width:${x.score}%}`).join('\n'));
@@ -157,17 +157,17 @@ const signupGuide=`<section class="hb-panel" id="signup-guide" data-ga-area="hom
 <p class="hb-note">포인트는 현금 가치와 다릅니다. 숫자보다 쓸 수 있는 콘텐츠와 유효기간을 먼저 보세요.</p></section>`;
 const title=`P2P사이트 순위 TOP 10 (${data.updated.slice(0,4)}년 ${Number(data.updated.slice(5,7))}월) | 최신 웹하드 추천·이용 환경 비교`;
 page('',title,hero('P2P사이트·웹하드 순위',`${rows.length}곳의 이용 환경·앱 지표·가입 혜택을 한곳에서 비교하세요.`)+
-`<nav class="hb-tabs" aria-label="홈 바로가기"><div class="hb-tabs-inner">${[['top10','웹하드 TOP 10'],['index','종합 지수 비교'],['compare','한눈에 비교하기'],['benefits','가입 혜택과 이벤트 비교'],['signup-guide','신규가입 이벤트, 받기 전 확인'],['faq','자주 묻는 질문']].map(([id,t])=>`<a href="#${id}" data-ga-section="${id.replace('-','_')}" data-ga-source="tabs">${t}</a>`).join('')}</div></nav>
+`<nav class="hb-tabs" aria-label="홈 바로가기"><div class="hb-tabs-inner">${[['top10','웹하드 TOP 10'],['index','종합 지수 비교'],['compare','한눈에 비교하기'],['benefits','가입 혜택과 이벤트 비교'],['signup-guide','신규가입 이벤트, 받기 전 확인'],['faq','자주 묻는 질문']].map(([id,t])=>`<a href="#${id}" data-ga-section="${id.replace('-','_')}" data-ga-nav-from="tabs">${t}</a>`).join('')}</div></nav>
 <div class="hb-grid"><div><section class="hb-section" id="top10" data-ga-area="home_top10"><div class="hb-topline"><h2>웹하드 TOP 10</h2>
 <span>전체 ${rows.length}곳 비교</span></div>${rows.map(card).join('')}</section>${chart}${comparison}${benefitsTable}${signupGuide}
-<section class="hb-panel" id="faq" data-ga-area="home_faq">${head('자주 묻는 질문')}${faqs(faq)}</section></div><aside data-ga-area="home_side">
+<section class="hb-panel" id="faq" data-ga-area="home_faq">${head('자주 묻는 질문')}${faqs(faq)}</section></div><aside data-ga-area="home_side_benefit">
 <section class="hb-panel hb-featured"><h3>가입 혜택이 큰 서비스</h3>
 ${topSignups(benefitsData,rows,today).map((x,i)=>`<div class="hb-featured-item">
 <div class="hb-featured-info"><a class="hb-sideitem" href="${href('webhard/'+x.id+'/')}" data-ga-detail="${gaService(x.id)}" data-ga-placement="home_side_benefit">${esc(x.name)}<small>
 <strong class="hb-featured-rating">${esc(x.benefit.text.replace(/^가입\s*/,''))}</strong></small></a></div>${go(x,{placement:'home_side_benefit'})}</div>`).join('')}
 <p class="hb-date">등록 포인트순 · 현재 지급 조건은 공식 사이트에서 확인하세요.</p>
 </section><section class="hb-panel"><h3>처음 이용한다면</h3><p class="hb-sub">지급 조건과 포인트 사용 범위부터 확인하세요.</p>
-<a class="hb-button hb-button-sub" href="${href('#benefits')}" data-ga-section="benefits" data-ga-source="side_button">신규가입 이벤트 확인</a></section>
+<a class="hb-button hb-button-sub" href="${href('#benefits')}" data-ga-section="benefits" data-ga-nav-from="side_button">신규가입 이벤트 확인</a></section>
 </aside></div><script src="${href('assets/harbor-nav.js')}" defer></script>`,faq,[{'@context':'https://schema.org','@type':'ItemList',name:'웹하드 비교 목록',
  itemListElement:rows.map(x=>({'@type':'ListItem',position:x.rank,name:x.name,url:href('webhard/'+x.id+'/')}))}]);
 for(const x of rows){const q=[['맥에서도 이용할 수 있나요?',envFor(x).note],['지표가 비어 있는 이유는 무엇인가요?','확인된 수치만 표시하므로 미수집 값은 –로 남깁니다.'],

@@ -44,7 +44,7 @@ metricsSource는 원본 URL·수집일·지역·수치 유형을 담는다. 수�
 예외(사용자 요청, 2026-12-21): GA4 gtag 직접 설치. 측정 ID는 GA_ID 변수 우선(기본값은 빌드 스크립트),
 운영 도메인(w2p.kr) 빌드에서만 넣고 실행 시 hostname이 w2p.kr일 때만 보낸다. /go/ 이동 페이지와 404에는 넣지 않는다.
 GTM 컨테이너는 넣지 않는다. 웹하드 클릭 이벤트는 go_service(service·placement·rank·link_type)만 쓰고,
-filecookie는 GA에 filekuki로 보낸다. 추가 이벤트는 select_service(상세 이동: service·placement·rank), view_area(area·via), select_section, faq_open뿐이다. 매개변수에 개인정보를 넣지 않는다.
+filecookie는 GA에 filekuki로 보낸다. 추가 이벤트는 select_service(상세 이동: service·placement·row=목록 줄 번호), view_area(area·via), select_section(section·nav_from), faq_open(faq=질문 id)뿐이다. 매개변수에 개인정보를 넣지 않는다.
 GA 관리 설정값(사무실 IP 등)은 코드·문서에 넣지 않는다.
 업체 주소는 이동 페이지의 뒤집은 base64 값으로만 배포한다.
 

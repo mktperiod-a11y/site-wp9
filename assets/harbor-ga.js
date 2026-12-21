@@ -27,14 +27,14 @@
     const detail = target.closest('[data-ga-detail]');
     if (detail) {
       const params = { service: detail.dataset.gaDetail, placement: detail.dataset.gaPlacement };
-      if (detail.dataset.gaRank) params.rank = Number(detail.dataset.gaRank);
+      if (detail.dataset.gaRow) params.row = Number(detail.dataset.gaRow);
       gtag('event', 'select_service', params);
       return;
     }
     const section = target.closest('[data-ga-section]');
     if (section) {
       lastTab = { area: 'home_' + section.dataset.gaSection, at: Date.now() };
-      gtag('event', 'select_section', { section: section.dataset.gaSection, source: section.dataset.gaSource });
+      gtag('event', 'select_section', { section: section.dataset.gaSection, nav_from: section.dataset.gaNavFrom });
     }
   });
   // view_area: once per page load, after an area stays in the upper 70% of the screen for 1 second.
